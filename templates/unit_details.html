@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>{{ unit_name }} Details</title>
+	<link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+	<body>
+		<h1 style="text-align:center;">Unit: {{ unit_name }}</h1>
+		<div style="width: 70%; margin: 2em auto;">
+			<h2>Open Bugs</h2>
+			{% if open_bugs %}
+			<table>
+				<thead>
+					<tr>
+						<th>Commit</th>
+						<th>Status</th>
+						<th>Details</th>
+					</tr>
+				</thead>
+
+				<tbody>
+					{% for bug in open_bugs %}
+					<tr>
+						<td>{{ bug.git_commit }}</td>
+						<td>{{ bug.status }}</td>
+						<td>{{ bug.details }}</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+			{% else %}
+			<p>No open bugs.</p>
+			{% endif %}
+
+			<h2>Failed Test Runs</h2>
+			{% if failing_tests %}
+			<table>
+				<thead>
+					<tr>
+						<th>Commit</th>
+						<th>Log</th>
+						<th>Start</th>
+						<th>Stop</th>
+					</tr>
+				</thead>
+
+				<tbody>
+					{% for test in failing_tests %}
+					<tr>
+						<td>{{ test.git_commit }}</td>
+						<td>
+							<a href="{{ test.log_url }}" target="_blank">Log</a>
+						</td>
+						<td>{{ test.start_time }}</td>
+						<td>{{ test.stop_time }}</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+			{% else %}
+			<p>No recent failed test runs.</p>
+			{% endif %}
+
+			<h2>Sign-off History</h2>
+			{% if signoff_history %}
+			<table>
+				<thead>
+					<tr>
+						<th>Commit</th>
+						<th>Status</th>
+						<th>Log</th>
+						<th>Start</th>
+						<th>Stop</th>
+					</tr>
+				</thead>
+
+				<tbody>
+					{% for s in signoff_history %}
+					<tr>
+						<td>{{ s.git_commit }}</td>
+						<td class="{{ 'pass' if s.status == 1 else 'fail' }}">{{ 'Pass' if s.status == 1 else 'Fail' }}</td>
+						<td>
+							<a href="{{ s.log_url }}" target="_blank">Log</a></td>
+						<td>{{ s.start_time }}</td>
+						<td>{{ s.stop_time }}</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+			{% else %}
+			<p>No sign-off history.</p>
+			{% endif %}
+
+			<div style="margin-top:2em;">
+				<h3>
+					<a href="{{ url_for('index') }}">&larr; Back to Dashboard</a>
+				</h3>
+			</div>
+		</div>
+	</body>
+</html>

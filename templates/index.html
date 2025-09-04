@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Project Dashboard</title>
+	<link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+	<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+	<body>
+		<h1 style="text-align:center;">Project Dashboard</h1>
+		<table>
+			<thead>
+				<tr>
+					<th>Unit Name</th>
+					<th>Test Status</th>
+					<th>Sign-off Status</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for unit in units %}
+				<tr>
+					<td>
+						<a href="{{ url_for('unit_details', unit_id=unit.unit_id) }}">{{ unit.unit_name }}</a>
+					</td>
+					
+					<td class="{{ 'pass' if unit.test_status == 'Pass' else 'fail' }}">
+						<a href="{{ url_for('unit_details', unit_id=unit.unit_id) }}" style="color:inherit;text-decoration:underline;">{{ unit.test_status }}</a>
+					</td>
+					
+					<td class="{{ 'pass' if unit.signoff_status == 'Pass' else ('fail' if unit.signoff_status == 'Fail' else 'na') }}">
+						<a href="{{ url_for('unit_details', unit_id=unit.unit_id) }}" style="color:inherit;text-decoration:underline;">{{ unit.signoff_status }}</a>
+					</td>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</body>
+</html>
